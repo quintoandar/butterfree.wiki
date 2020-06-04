@@ -4,48 +4,33 @@ The main idea is for this repository to be a set of tools for easing [ETLs](http
 
 ## Table of Contents
 - [What is going on here?](#what-is-going-on-here)
-- [Services Architecture](#services-architecture)
-- [Source](#source)
-- [Transformations](#transformations)
-- [Sink](#sink)
-- [Historical Feature Store](#historical-feature-store)
-- [Online Feature Store](#online-feature-store)
+- [Service Architecture](#services-architecture)
+- [Extract](#extract)
+- [Transform](#transform)
+- [Load](#load)
 
 ## What is going on here
 
-This repository holds all the scripts that will query data from necessary services (databases, datalake, S3, etc), transform all of this info into feature store "domains" (for example, an entity House or an entity Contract) and then upload all of that on both a historical feature store and an online feature store.
+Besides introducing Butterfree itself, it's necessary to define some concepts that will be presented throughout this Wiki.
+
+The feature store is where features for machine learning models and pipelines are stored. A feature is an individual property or characteristic of a data-sample, such as the height of a person, the area of a house or an aggregated feature as the average prices of houses seen by a user within the last day. Finally, a feature set can be thought as a set of features.
+
+This repository holds all scripts that will extract data from necessary sources (S3 and Kafka, for instance), transform all of this raw data into feature sets and, finally, upload these results in a feature store.
 
 Scripts use Python and [Apache's Spark](https://spark.apache.org/).
 
-Also, it contains Airflow DAGs for managing these ETLs executions.
+## Service Architecture
 
-## ML Services Architecture
+![](https://i.imgur.com/Nu3Dwet.png)
 
-![ML Services Architecture](https://github.com/quintoandar/wonka/blob/master/ml_architecture.png)
+## Extract
 
-## Historical Feature Store
+Basically, the extract step is performed with a ```Source``` object, by defining the desired data sources. You can learn more about it in the corresponding Wiki page.
 
-An [S3](https://console.aws.amazon.com/s3/buckets/5a-feature-store/historical/?region=us-east-1&tab=overview) bucket with entities used on ML products, as house and contract.
+## Transform
 
-## Online Feature Store
+The transform step is defined within a ```FeatureSet```, by explicit defining the desired transformations. More information about the transformations can be found at the transform Wiki page.
 
-A Cassandra database that stores all houses in its most updated version.
+## Load
 
-## Spark Stream     
-
-It is running on a Databricks job (_Feature Store "house" Streaming_)
-
-It listens Kafka `HouseBusinessEvents` topic for house updates and
-saves updated house on Online Feature Store
-
-This topic `HouseBusinessEvents` is produced by [Mainstreamer](https://github.com/quintoandar/mainstreamer)
-
-## [Databricks Jobs](https://dbc-931ee6e0-6803.cloud.databricks.com/?o=4531937035440038#joblist)
-We currently have the jobs:
-- Feature Store "house" Streaming -> Saves house updates (listened from Kafka) to Online Feature Store.
-- Feature Store "contract" Historical -> Creates contract entity on historical feature store.
-- Feature Store "house" Historical -> Creates house entity on historical feature store.
-
-## Creating new ETLs
-
-Here on the feature-store repository, we keep the ETLs responsible for gathering data from databases/datalake/other and uploading this data on both the Historical Feature Store and the Online Feature Store. When you create/update ETLs you will most likely run into some problems that other people have faced before. Thinking of this, we have created a Wiki page where we have added some examples on how to build new ETLs: https://github.com/quintoandar/wonka/wiki/Creating-ETLs
+It's the last step of the ETL process, and it's defined by a ```Sink``` object. Please, refer to the sink Wiki page to know more. 
