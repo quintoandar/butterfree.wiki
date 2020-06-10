@@ -25,9 +25,11 @@ writers = [HistoricalFeatureStoreWriter(db_config=config)]
 
 * `OnlineFeatureStoreWriter`:
 ```python
-config = CassandraConfig(mode="overwrite", 
-                         format_="parquet", 
-                         keyspace="keyspace_name")
+config = CassandraConfig(
+                      mode="overwrite", 
+                      format_="org.apache.spark.sql.cassandra", 
+                      keyspace="keyspace_name"
+         )
 writers = [OnlineFeatureStoreWriter(db_config=config)]
 `````
 
