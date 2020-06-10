@@ -33,4 +33,4 @@ config = CassandraConfig(
 writers = [OnlineFeatureStoreWriter(db_config=config)]
 `````
 
-You can see the database configuration [here](https://github.com/quintoandar/butterfree/tree/staging/butterfree/core/configs/db).
+You can see the writers [here](https://github.com/quintoandar/butterfree/tree/staging/butterfree/core/load/writers) and database configuration [here](https://github.com/quintoandar/butterfree/tree/staging/butterfree/core/configs/db).
