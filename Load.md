@@ -11,19 +11,19 @@ sink = Sink(
 
 Currently, you can write your data into two types of `writers`:
 
-`HistoricalFeatureStoreWriter`: The Historical Feature Store will write the data to an AWS S3 bucket.
+* `HistoricalFeatureStoreWriter`: The Historical Feature Store will write the data to an AWS S3 bucket.
 
-`OnlineFeatureStoreWriter`: The Online Feature Store will write the data to a Cassandra database.
+* `OnlineFeatureStoreWriter`: The Online Feature Store will write the data to a Cassandra database.
 
 If you declare your writers without a database configuration, they will use their default settings. But we can also define this configuration, such as:
 
-`HistoricalFeatureStoreWriter`: 
+* `HistoricalFeatureStoreWriter`: 
 ```python
 config = S3Config(bucket="my_bucket", mode="append", format_="parquet")
 writers = [HistoricalFeatureStoreWriter(db_config=config)]
 ```
 
-`OnlineFeatureStoreWriter`:
+* `OnlineFeatureStoreWriter`:
 ```python
 config = CassandraConfig(mode="overwrite", format_="parquet", keyspace="keyspace_name")
 writers = [OnlineFeatureStoreWriter(db_config=config)]
