@@ -91,3 +91,85 @@ feature = Feature(
 ```
 
 Feel free to check it out [here](https://github.com/quintoandar/butterfree/blob/staging/butterfree/core/transform/transformations/stack_transform.py).
+
+Finally, an example of a ```FeatureSet``` is provided:
+
+```python
+feature_set = FeatureSet(
+   name="feature_set",
+   entity="entity",
+   description="description",
+   features=[
+       Feature(
+           name="feature1",
+           description="test",
+           transformation=SparkFunctionTransform(
+                functions=[
+                           Function(F.avg, DataType.DOUBLE),
+                           Function(F.stddev_pop, DataType.DOUBLE)]
+            ).with_window(
+                partition_by="id",
+                order_by=TIMESTAMP_COLUMN,
+                mode="fixed_windows",
+                window_definition=["2 minutes", "15 minutes"],
+            ),
+       ),
+       Feature(
+           name="divided_feature",
+           description="unit test",
+           transformation=CustomTransform(
+               transformer=divide, column1="feature1", column2="feature2",
+           ),
+       ),
+   ],
+   keys=[KeyFeature(name="id", description="The user's Main ID or device ID")],
+   timestamp=TimestampFeature(),
+)
+```
+
+# Aggregated Feature Sets
+
+When an user desires to use aggregated features, an ```AggregatedFeatureSet``` can be used. Besides ```KeyFeature```, ```TimestampFeature``` and ```Feature``` classes, we're going to use a new component regarding the transformations, called ```AggregatedTransform```.
+
+* ```AggregatedTransform```:  this transformation needs to be used within an ```AggregatedFeatureSet```. Unlike the other transformations, this class won't have a transform method implemented. The idea behind aggregating is that, in spark, we should execute all aggregation functions after in a single groupby. So an ```AggregateFeatureSet``` will have many features with an associated ```AggregatedTransform```. If each one of them needs to apply a ```groupby.agg()```, then we must join all the results in the end, making this computation extremely slow. It's important to say that the ```AggregatedFeatureSet``` can be used with both time and row windows.
+
+Some examples are provided below:
+
+```python
+feature_set = AggregatedFeatureSet(
+   name="aggregated_feature_set",
+   entity="entity",
+   description="description",
+   features=[
+       Feature(
+           name="feature1",
+           description="test",
+           transformation=AggregatedTransform(
+                functions=[
+                   Function(F.avg, DataType.DOUBLE),
+                   Function(F.stddev_pop, DataType.DOUBLE)],
+            ),
+            from_column="rent",
+       ),
+   ],
+   keys=[KeyFeature(name="id", description="some key")],
+   timestamp=TimestampFeature(from_column="ts"),
+)
+```
+
+You could also add a time window, like this:
+
+```python
+feature_set.with_windows(definitions=["3 days"])
+```
+
+Also, you can add a ```pivot``` operation:
+
+```python
+feature_set.with_pivot(
+    column="status",
+    values=["publicado", "despublicado", "alugado"]
+).with_windows(definitions=["1 day", "2 weeks"])
+```
+
+Please refer to [this](https://github.com/quintoandar/butterfree/blob/staging/butterfree/core/transform/aggregated_feature_set.py) code in order to understand more. Also, check our [examples section](https://github.com/quintoandar/butterfree/tree/staging/examples).
