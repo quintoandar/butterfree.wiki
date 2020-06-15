@@ -77,3 +77,17 @@ feature = Feature(
    )
 )
 ```
+
+You can read the code [here](https://github.com/quintoandar/butterfree/blob/staging/butterfree/core/transform/transformations/h3_transform.py).
+
+* ```StackTransform```: this component can used when an user wants to create a stack column based on some given values. For instance:
+
+```python
+feature = Feature(
+    name="stack_ids",
+    description="id_a and id_b stacked in a single column.",
+    transformation=StackTransform("id_a", "id_b"),
+)
+```
+
+Feel free to check it out [here](https://github.com/quintoandar/butterfree/blob/staging/butterfree/core/transform/transformations/stack_transform.py).
