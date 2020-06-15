@@ -44,3 +44,36 @@ feature = Feature(
 ```
 
 You can found more info [here](https://github.com/quintoandar/butterfree/blob/staging/butterfree/core/transform/transformations/sql_expression_transform.py).
+
+* ```CustomTransform```: this component can used when an user wants to define a custom transformation by defining a method. For instance:
+
+```python
+def divide(df, parent_feature, column1, column2):
+    name = parent_feature.get_output_columns()[0]
+    df = df.withColumn(name, F.col(column1) / F.col(column2))
+    return df
+
+feature = Feature(
+   name="feature",
+   description="custom transform usage example",
+   transformation=CustomTransform(
+       transformer=divide, column1="feature1", column2="feature2",
+   )
+)
+```
+
+You can take a look at the code [here](https://github.com/quintoandar/butterfree/blob/staging/butterfree/core/transform/transformations/custom_transform.py).
+
+* ```H3HashTransform```: this component can used when an user wants to convert latitude and longitude values into a hash. You can learn more about H3 [here](https://eng.uber.com/h3/). For instance:
+
+```python
+feature = Feature(
+   name="feature",
+   description="h3 hash transform usage example",
+   transformation=H3HashTransform(
+       h3_resolutions=[6, 7, 8, 9, 10, 11, 12],
+       lat_column="lat",
+       lng_column="lng",
+   )
+)
+```
