@@ -13,7 +13,7 @@ The main idea is for this repository to be a set of tools for easing [ETLs](http
 
 Besides introducing Butterfree itself, it's necessary to define some concepts that will be presented throughout this Wiki.
 
-The feature store is where features for machine learning models and pipelines are stored. A feature is an individual property or characteristic of a data-sample, such as the height of a person, the area of a house or an aggregated feature as the average prices of houses seen by a user within the last day. Finally, a feature set can be thought as a set of features.
+The feature store is where features for machine learning models and pipelines are stored. A feature is an individual property or characteristic of a data-sample, such as the height of a person, the area of a house or an aggregated feature as the average prices of houses seen by a user within the last day. Finally, a feature set can be thought of as a set of features.
 
 This repository holds all scripts that will extract data from necessary sources (S3 and Kafka, for instance), transform all of this raw data into feature sets and, finally, upload these results in a feature store.
 
@@ -29,7 +29,7 @@ Basically, the extract step is performed with a ```Source``` object, by defining
 
 ## Transform
 
-The transform step is defined within a ```FeatureSet```, by explicit defining the desired transformations. More information about the transformations can be found at the transform Wiki page.
+The transform step is defined within a ```FeatureSet```, by explicitly defining the desired transformations. More information about the transformations can be found at the transform Wiki page.
 
 ## Load
 
