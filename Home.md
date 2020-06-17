@@ -54,4 +54,4 @@ It's the last step of the ETL process, and it's defined by a ```Sink``` object. 
 
 ## Streaming
 
-We also support streaming pipelines in Butterfree. Please, refer to the sink Wiki page to know more. 
+We also support streaming pipelines in Butterfree. More information is available at the corresponding Wiki page. 
