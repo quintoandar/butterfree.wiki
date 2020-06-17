@@ -8,6 +8,7 @@ The main idea is for this repository to be a set of tools for easing [ETLs](http
 - [Extract](#extract)
 - [Transform](#transform)
 - [Load](#load)
+- [Streaming](#streaming)
 
 ## What is going on here
 
@@ -50,3 +51,7 @@ The transform step is defined within a ```FeatureSet```, by explicitly defining 
 ## Load
 
 It's the last step of the ETL process, and it's defined by a ```Sink``` object. Please, refer to the sink Wiki page to know more. 
+
+## Streaming
+
+We also support streaming pipelines in Butterfree. Please, refer to the sink Wiki page to know more. 
