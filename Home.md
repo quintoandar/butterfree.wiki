@@ -4,7 +4,7 @@ The main idea is for this repository to be a set of tools for easing [ETLs](http
 
 ## Table of Contents
 - [What is going on here?](#what-is-going-on-here)
-- [Service Architecture](#services-architecture)
+- [Service Architecture](#service-architecture)
 - [Extract](#extract)
 - [Transform](#transform)
 - [Load](#load)
