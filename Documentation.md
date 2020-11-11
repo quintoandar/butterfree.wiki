@@ -1,0 +1,1 @@
+To understand the main concepts of Feature Store modeling and library main features you can check [Butterfree's Documentation](https://github.com/quintoandar/butterfree/wiki), which is hosted by Read the Docs.
